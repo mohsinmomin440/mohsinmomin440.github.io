@@ -235,7 +235,7 @@ export const PROJECTS = [
       "A modern personal finance web application with expense tracking, monthly budgets, and visual cashflow analytics engineered for everyday clarity.",
     description:
       "Designed around fast transaction logging and structured monthly budgeting, Finance Tracker presents income vs. spending curves, category allocation limits, and responsive dashboard cards inside a clean component architecture.",
-    image: "/images/projects/finance-tracker.jpg",
+    image: "/images/projects/finance-tracker.webp",
     imageAlt: "Finance Tracker light-theme web dashboard UI preview",
     techStack: ["React.js", "JavaScript", "Tailwind CSS", "Vite"],
     githubUrl: "https://github.com/mohsinmomin440/finance-tracker",
@@ -256,7 +256,7 @@ export const PROJECTS = [
       "AI-assisted study planner and exam preparation mobile application featuring structured schedules, task checklists, and study progress tracking.",
     description:
       "Built with Flutter and Firebase to give students a calm, distraction-free companion for daily coursework, exam countdowns, and guided revision checklists across mobile devices.",
-    image: "/images/projects/studymate-ai.jpg",
+    image: "/images/projects/studymate-ai.webp",
     imageAlt: "StudyMate AI mobile and tablet study planner UI preview",
     techStack: ["Flutter", "Dart", "Firebase", "Mobile UI"],
     githubUrl: "https://github.com/mohsinmomin440/studymate-ai",
@@ -277,7 +277,7 @@ export const PROJECTS = [
       "All-in-one modular Discord automation system engineered with asynchronous Python architecture, dynamic extension loading, and automated moderation.",
     description:
       "Architected around discord.py 2.x and asyncio, REM-AIO organizes slash command trees, server moderation rules, and event listeners into hot-reloadable extension modules.",
-    image: "/images/projects/rem-aio.jpg",
+    image: "/images/projects/rem-aio.webp",
     imageAlt: "REM-AIO modular automation control interface preview",
     techStack: ["Python", "discord.py", "Asyncio", "Modular Extensions"],
     githubUrl: "https://github.com/mohsinmomin440/REM-AIO",
@@ -300,7 +300,7 @@ export const PROJECTS = [
       "Full-stack team project portal and API monitoring concept uniting Next.js workspaces, Express REST services, and MongoDB/SQL schemas.",
     description:
       "Placeholder case study demonstrating full-stack web architecture: role-scoped workspace views, validated REST endpoints, sprint delivery boards, and database collection modeling. Replace with an upcoming full-stack release when ready.",
-    image: "/images/projects/clouddesk.jpg",
+    image: "/images/projects/clouddesk.webp",
     imageAlt: "CloudDesk Workspace full-stack editorial preview",
     techStack: ["Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
     githubUrl: "",

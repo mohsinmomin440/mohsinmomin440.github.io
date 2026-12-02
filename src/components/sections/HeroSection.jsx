@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
 import { ArrowRight, Code2, Layers, Smartphone } from "lucide-react";
-import portraitImg from "@/assets/me.jpeg";
 import { PERSONAL_INFO, SOCIAL_LINKS } from "@/data/portfolio";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons/TechIcons";
@@ -244,11 +243,10 @@ export default function HeroSection({ onSelectTab }) {
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.35rem] bg-[#EAF2F8]">
                   <Image
-                    src={portraitImg}
+                    src="/images/me.webp"
                     alt={`${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`}
                     fill
                     priority
-                    placeholder="blur"
                     sizes="(max-width: 768px) 92vw, (max-width: 1200px) 42vw, 460px"
                     className="object-cover object-[50%_10%] contrast-[1.02] brightness-[1.01]"
                   />

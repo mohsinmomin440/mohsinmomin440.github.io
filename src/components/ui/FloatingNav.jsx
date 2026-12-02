@@ -133,7 +133,7 @@ export default function FloatingNav({ activeTab, onSelectTab, onOpenResume }) {
 
         {/* Section Tabs */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Portfolio sections"
           className="flex items-center gap-0.5 sm:gap-1"
         >
@@ -147,8 +147,7 @@ export default function FloatingNav({ activeTab, onSelectTab, onOpenResume }) {
               <button
                 key={item.id}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-current={isActive ? "page" : undefined}
                 aria-label={item.label}
                 title={item.label}
                 onPointerEnter={(e) => handlePointerEnter(e, item.id)}

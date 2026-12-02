@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Download, Mail, Printer, X } from "lucide-react";
@@ -13,13 +13,46 @@ import {
 } from "@/data/portfolio";
 
 export default function ResumeModal({ open, onClose }) {
+  const dialogRef = useRef(null);
+
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || !dialogRef.current) return undefined;
+
+    const previousFocus = document.activeElement;
+    const dialog = dialogRef.current;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    dialog.querySelector(focusableSelector)?.focus();
+
     const handleKey = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (e.key !== "Tab") return;
+
+      const focusable = dialog.querySelectorAll(focusableSelector);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) {
+        e.preventDefault();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
+    };
   }, [open, onClose]);
 
   const handlePrint = () => {
@@ -33,9 +66,6 @@ export default function ResumeModal({ open, onClose }) {
       {open && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="resume-modal-title"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -51,6 +81,11 @@ export default function ResumeModal({ open, onClose }) {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E5EAF0] bg-white shadow-xl"
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-modal-title"
+            tabIndex={-1}
           >
             {/* Modal Toolbar */}
             <div className="no-print sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5EAF0] bg-white/95 px-6 py-4 backdrop-blur-sm">

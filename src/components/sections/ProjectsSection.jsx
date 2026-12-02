@@ -10,6 +10,7 @@ import { GitHubIcon } from "@/components/icons/TechIcons";
 function ProjectCard({ project, featured = false, onOpenModal }) {
   const prefersReducedMotion = useReducedMotion();
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   return (
     <motion.article
@@ -30,26 +31,37 @@ function ProjectCard({ project, featured = false, onOpenModal }) {
             : "aspect-[16/10] w-full"
         }`}
       >
-        {!imageLoaded && (
+        {!imageLoaded && !imageError && (
           <div
             aria-hidden="true"
             className="skeleton-shimmer absolute inset-0 z-0"
           />
         )}
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          onLoad={() => setImageLoaded(true)}
-          sizes={
-            featured
-              ? "(max-width: 1024px) 100vw, 58vw"
-              : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          }
-          className={`object-cover transition-all duration-500 ease-out group-hover:scale-[1.04] ${
-            imageLoaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
+        {imageError ? (
+          <div
+            role="img"
+            aria-label={project.imageAlt}
+            className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-[#64748B]"
+          >
+            Project preview image could not be loaded.
+          </div>
+        ) : (
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            sizes={
+              featured
+                ? "(max-width: 1024px) 100vw, 58vw"
+                : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            }
+            className={`object-cover transition-all duration-500 ease-out group-hover:scale-[1.04] ${
+              imageLoaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        )}
 
         {/* Subtle Top-Left Status Badge */}
         <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2">
@@ -192,7 +204,7 @@ export default function ProjectsSection({ onSelectProject }) {
 
           {/* Filter Pills */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter projects by category"
             className="flex flex-wrap gap-2 rounded-2xl border border-[#E5EAF0] bg-white p-1.5"
           >
@@ -202,8 +214,7 @@ export default function ProjectsSection({ onSelectProject }) {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   onClick={() => setActiveCategory(category)}
                   className={`relative min-h-[38px] cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
                     isSelected

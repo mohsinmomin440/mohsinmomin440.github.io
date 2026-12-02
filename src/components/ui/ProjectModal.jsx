@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, ExternalLink, Info, X } from "lucide-react";
@@ -8,17 +8,52 @@ import { GitHubIcon } from "@/components/icons/TechIcons";
 
 export default function ProjectModal({ project, onClose }) {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     setImageLoaded(false);
+    setImageError(false);
   }, [project?.id]);
+
   useEffect(() => {
-    if (!project) return undefined;
+    if (!project || !dialogRef.current) return undefined;
+
+    const previousFocus = document.activeElement;
+    const dialog = dialogRef.current;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    dialog.querySelector(focusableSelector)?.focus();
+
     const handleKey = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (e.key !== "Tab") return;
+
+      const focusable = dialog.querySelectorAll(focusableSelector);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) {
+        e.preventDefault();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
+    };
   }, [project, onClose]);
 
   return (
@@ -26,9 +61,6 @@ export default function ProjectModal({ project, onClose }) {
       {project && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -44,6 +76,11 @@ export default function ProjectModal({ project, onClose }) {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E5EAF0] bg-white shadow-xl"
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            tabIndex={-1}
           >
             {/* Header Bar */}
             <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5EAF0] bg-white/95 px-6 py-4 backdrop-blur-sm">
@@ -69,22 +106,33 @@ export default function ProjectModal({ project, onClose }) {
             {/* Preview Image */}
             <div className="p-6 sm:p-8">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#E5EAF0] bg-[#F8FAFC]">
-                {!imageLoaded && (
+                {!imageLoaded && !imageError && (
                   <div
                     aria-hidden="true"
                     className="skeleton-shimmer absolute inset-0"
                   />
                 )}
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  onLoad={() => setImageLoaded(true)}
-                  sizes="(max-width: 768px) 100vw, 720px"
-                  className={`object-cover transition-opacity duration-300 ${
-                    imageLoaded ? "opacity-100" : "opacity-0"
-                  }`}
-                />
+                {imageError ? (
+                  <div
+                    role="img"
+                    aria-label={project.imageAlt}
+                    className="flex h-full items-center justify-center px-6 text-center text-sm text-[#64748B]"
+                  >
+                    Project preview image could not be loaded.
+                  </div>
+                ) : (
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fill
+                    onLoad={() => setImageLoaded(true)}
+                    onError={() => setImageError(true)}
+                    sizes="(max-width: 768px) 100vw, 720px"
+                    className={`object-cover transition-opacity duration-300 ${
+                      imageLoaded ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                )}
               </div>
 
               <div className="mt-6">
