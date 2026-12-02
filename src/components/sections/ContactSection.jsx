@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
@@ -74,7 +74,9 @@ export default function ContactSection({ onOpenResume }) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: "idle", text: "" });
   const [copiedId, setCopiedId] = useState(null);
+  const [copyError, setCopyError] = useState("");
   const [localTime, setLocalTime] = useState("");
+  const copyTimerRef = useRef(null);
 
   useEffect(() => {
     const formatIstTime = () => {
@@ -95,7 +97,10 @@ export default function ContactSection({ onOpenResume }) {
       setLocalTime(formatIstTime());
     }, 30000);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearInterval(interval);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
   }, []);
 
   const handleChange = (e) => {
@@ -132,14 +137,19 @@ export default function ContactSection({ onOpenResume }) {
   };
 
   const handleCopy = async (id, text) => {
+    setCopyError("");
     try {
       await navigator.clipboard.writeText(text);
       setCopiedId(id);
-      window.setTimeout(() => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
         setCopiedId((prev) => (prev === id ? null : prev));
       }, 2200);
     } catch {
       setCopiedId(null);
+      setCopyError(
+        "Clipboard access failed. Please select the email address and copy it manually."
+      );
     }
   };
 
@@ -179,6 +189,9 @@ export default function ContactSection({ onOpenResume }) {
       return;
     }
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
     try {
       const endpoint = formspreeId
         ? `https://formspree.io/f/${formspreeId}`
@@ -191,11 +204,26 @@ export default function ContactSection({ onOpenResume }) {
           Accept: "application/json",
         },
         body: JSON.stringify(form),
+        signal: controller.signal,
       });
 
       if (!res.ok) {
+        const payload = await res.json().catch(() => null);
+        const serverErrors = Array.isArray(payload?.errors)
+          ? payload.errors
+              .map((item) => item?.message)
+              .filter((message) => typeof message === "string")
+          : [];
+        const serverMessage =
+          serverErrors.join(" ") ||
+          (typeof payload?.message === "string" ? payload.message : "") ||
+          (typeof payload?.error === "string" ? payload.error : "");
+        const details = serverMessage.trim().slice(0, 320);
+
         throw new Error(
-          "Could not submit the message right now. Please use your email app below."
+          details
+            ? `${details} Please try your email app below.`
+            : `The message service returned HTTP ${res.status}. Please try your email app below.`
         );
       }
 
@@ -208,11 +236,15 @@ export default function ContactSection({ onOpenResume }) {
     } catch (err) {
       setStatus({
         type: "error",
-        text:
-          err instanceof Error
+        text: controller.signal.aborted
+          ? "Sending timed out after 15 seconds. Check your connection and try again, or use your email app below."
+          : err instanceof Error
             ? err.message
-            : "An unexpected error occurred while sending your message.",
+            : "An unexpected error occurred while sending your message. Please use your email app below.",
+        showEmailFallback: true,
       });
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
@@ -388,6 +420,15 @@ export default function ContactSection({ onOpenResume }) {
                   </div>
                 );
               })}
+
+              {copyError && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-900"
+                >
+                  {copyError}
+                </p>
+              )}
 
               {/* Resume Quick Card (Preview + PDF Download) */}
               <div className="group surface-soft-blue rounded-2xl border border-[#D9E4F0] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#627D98] hover:shadow-sm">
@@ -655,7 +696,18 @@ export default function ContactSection({ onOpenResume }) {
                 {status.type === "error" && (
                   <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                     <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
-                    <p>{status.text}</p>
+                    <div>
+                      <p>{status.text}</p>
+                      {status.showEmailFallback && (
+                        <a
+                          href={buildMailtoHref()}
+                          className="mt-3 inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-[#243B53] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1a2c3e]"
+                        >
+                          <Mail className="h-3.5 w-3.5" />
+                          <span>Send via Email App</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 )}
 

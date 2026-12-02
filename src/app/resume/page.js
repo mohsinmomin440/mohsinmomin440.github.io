@@ -25,36 +25,62 @@ const DEFAULT_CUSTOM_FIELDS = {
 export default function ResumePage() {
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [fields, setFields] = useState(DEFAULT_CUSTOM_FIELDS);
+  const [storageMessage, setStorageMessage] = useState("");
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setFields((prev) => ({ ...prev, ...JSON.parse(saved) }));
+      if (!saved) return;
+
+      const parsed = JSON.parse(saved);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("Saved resume details have an invalid format.");
+      }
+
+      const restored = { ...DEFAULT_CUSTOM_FIELDS };
+      let hasInvalidValue = false;
+      for (const key of Object.keys(DEFAULT_CUSTOM_FIELDS)) {
+        if (typeof parsed[key] === "string") {
+          restored[key] = parsed[key];
+        } else if (key in parsed) {
+          hasInvalidValue = true;
+        }
+      }
+      setFields(restored);
+      if (hasInvalidValue) {
+        setStorageMessage(
+          "Some saved resume details were invalid and have been reset. You can enter them again below."
+        );
       }
     } catch {
-      // Ignore storage failures in restricted contexts.
+      setStorageMessage(
+        "Saved resume details could not be read. You can still customize this copy, but check your browser storage settings."
+      );
     }
   }, []);
 
   const updateField = (key, value) => {
-    setFields((prev) => {
-      const next = { ...prev, [key]: value };
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage write errors.
-      }
-      return next;
-    });
+    const next = { ...fields, [key]: value };
+    setFields(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      setStorageMessage("");
+    } catch {
+      setStorageMessage(
+        "Your changes are visible now but could not be saved in this browser. They may be lost when you leave or refresh."
+      );
+    }
   };
 
   const resetFields = () => {
     setFields(DEFAULT_CUSTOM_FIELDS);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      setStorageMessage("");
     } catch {
-      // Ignore storage remove errors.
+      setStorageMessage(
+        "The resume fields were reset for this page, but saved browser data could not be removed."
+      );
     }
   };
 
@@ -114,6 +140,15 @@ export default function ResumePage() {
             aria-label="Customize resume fields"
             className="no-print mb-6 rounded-3xl border border-[#D9E4F0] bg-white p-6 shadow-xs"
           >
+            {storageMessage && (
+              <p
+                role="alert"
+                className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950"
+              >
+                {storageMessage}
+              </p>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5EAF0] pb-4">
               <div>
                 <h2 className="font-display text-base font-bold text-[#243B53]">

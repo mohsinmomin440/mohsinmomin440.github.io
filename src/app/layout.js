@@ -6,18 +6,27 @@ const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
+  // Preload for better performance
+  preload: true,
+  weight: ["400", "600", "700", "800"],
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  // Preload for better performance
+  preload: true,
+  weight: ["400", "500", "600"],
 });
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-dm-sans",
   display: "swap",
+  // Preload for better performance
+  preload: true,
+  weight: ["400", "500", "600", "700"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mohsinmomin440.github.io";
@@ -32,9 +41,9 @@ export const metadata = {
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/images/me.jpeg", type: "image/jpeg" },
+      { url: "/images/me.webp", type: "image/webp" },
     ],
-    apple: "/images/me.jpeg",
+    apple: "/images/me.webp",
   },
   openGraph: {
     type: "website",
@@ -45,7 +54,7 @@ export const metadata = {
     siteName: SITE_METADATA.siteName,
     images: [
       {
-        url: "/images/me.jpeg",
+        url: "/images/me.webp",
         width: 1131,
         height: 1280,
         alt: `${SITE_METADATA.author} — Full Stack Developer & App Developer`,
@@ -56,7 +65,7 @@ export const metadata = {
     card: "summary_large_image",
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
-    images: ["/images/me.jpeg"],
+    images: ["/images/me.webp"],
   },
   robots: {
     index: true,

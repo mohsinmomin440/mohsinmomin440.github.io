@@ -11,14 +11,20 @@ export default function ScrollProgress() {
     restDelta: 0.001,
   });
 
+  // Reduce motion for accessibility
+  const progressStyle = prefersReducedMotion
+    ? { scaleX: scrollYProgress }
+    : { scaleX };
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[3px] bg-transparent"
+      role="status"
+      className="pointer-events-none fixed top-0 left-0 right-0 z-50 h-1.5 sm:h-2 bg-transparent"
     >
       <motion.div
-        style={{ scaleX: prefersReducedMotion ? scrollYProgress : scaleX }}
-        className="h-full origin-left gradient-accent-bar"
+        style={progressStyle}
+        className="h-full origin-left transition-transform duration-150 [transition-duration:150ms]_motion-safe"
       />
     </div>
   );

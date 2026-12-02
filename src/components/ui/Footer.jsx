@@ -17,9 +17,9 @@ export default function Footer({ activeTab = "home", onSelectTab }) {
   };
 
   return (
-    <footer className="no-print border-t border-[#1C3045] bg-[#243B53] text-white">
+    <footer className="no-print border-t border-[#E5EAF0] bg-white text-[#243B53]">
       <div className="mx-auto max-w-7xl px-5 pt-5 pb-20 sm:px-8 sm:pt-6 sm:pb-22 lg:px-12">
-        <div className="flex flex-col gap-4 border-b border-white/12 pb-4 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+        <div className="flex flex-col gap-4 border-b border-[#D9E4F0] pb-4 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
           {/* Brand + Short Intro */}
           <div className="xl:max-w-[300px]">
             <a
@@ -27,15 +27,15 @@ export default function Footer({ activeTab = "home", onSelectTab }) {
               onClick={(e) => handleLinkClick(e, "home")}
               className="inline-flex items-center gap-2.5 rounded-lg"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 font-display text-xs font-bold tracking-tight text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D9E4F0] bg-[#ECF1F7] font-display text-xs font-bold tracking-tight text-[#243B53]">
                 {PERSONAL_INFO.initials}
               </span>
-              <span className="font-display text-base font-bold tracking-tight text-white">
+              <span className="font-display text-base font-bold tracking-tight text-[#243B53]">
                 {PERSONAL_INFO.name}
               </span>
             </a>
 
-            <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+            <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
               Full Stack Developer &amp; App Developer crafting clean web
               applications, scalable backends, and mobile experiences.
             </p>
@@ -54,8 +54,8 @@ export default function Footer({ activeTab = "home", onSelectTab }) {
                       aria-current={isActive ? "page" : undefined}
                       className={`transition-colors ${
                         isActive
-                          ? "font-semibold text-white underline decoration-[#627D98] underline-offset-4"
-                          : "text-[#CBD5E1] hover:text-white"
+                          ? "font-semibold text-[#356AE6] underline decoration-[#356AE6] underline-offset-4"
+                          : "text-[#64748B] hover:text-[#243B53]"
                       }`}
                     >
                       {link.label}
@@ -73,7 +73,7 @@ export default function Footer({ activeTab = "home", onSelectTab }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-[#E2E8F0] transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D9E4F0] bg-[#F8FAFC] px-2.5 text-xs font-medium text-[#243B53] transition-colors hover:border-[#627D98] hover:bg-[#ECF1F7] hover:text-[#356AE6]"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
               <span>GitHub</span>
@@ -84,7 +84,7 @@ export default function Footer({ activeTab = "home", onSelectTab }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-[#E2E8F0] transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D9E4F0] bg-[#F8FAFC] px-2.5 text-xs font-medium text-[#243B53] transition-colors hover:border-[#627D98] hover:bg-[#ECF1F7] hover:text-[#356AE6]"
             >
               <LinkedInIcon className="h-3.5 w-3.5" />
               <span>LinkedIn</span>
@@ -93,7 +93,7 @@ export default function Footer({ activeTab = "home", onSelectTab }) {
             <a
               href={`mailto:${SOCIAL_LINKS.email}`}
               aria-label="Send email"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-[#E2E8F0] transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D9E4F0] bg-[#F8FAFC] px-2.5 text-xs font-medium text-[#243B53] transition-colors hover:border-[#627D98] hover:bg-[#ECF1F7] hover:text-[#356AE6]"
             >
               <Mail className="h-3.5 w-3.5" />
               <span>Email</span>
@@ -103,22 +103,22 @@ export default function Footer({ activeTab = "home", onSelectTab }) {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/15"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D9E4F0] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#243B53] transition-all duration-200 hover:border-[#627D98] hover:bg-[#ECF1F7]"
             >
-              <span>Top</span>
               <ArrowUp className="h-3.5 w-3.5" />
+              <span>Top</span>
             </button>
           </div>
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="mt-4 flex flex-col items-start justify-between gap-2 text-[11px] text-[#9FB3C8] sm:flex-row sm:items-center">
+        <div className="mt-4 flex flex-col items-start justify-between gap-2 text-[11px] text-[#64748B] sm:flex-row sm:items-center">
           <p>
             &copy; {year} {PERSONAL_INFO.name}. All rights reserved.
           </p>
           <a
             href={`mailto:${SOCIAL_LINKS.email}`}
-            className="text-[#CBD5E1] transition-colors hover:text-white"
+            className="text-[#64748B] transition-colors hover:text-[#243B53]"
           >
             {SOCIAL_LINKS.email}
           </a>

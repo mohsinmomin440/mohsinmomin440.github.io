@@ -29,6 +29,7 @@ npm run dev
 ```bash
 npm run lint
 npm run build
+npm start
 ```
 
-Next.js exports the static bundle into `out/` (including `.nojekyll`) for automated GitHub Pages deployment via `.github/workflows/deploy.yml`.
+Next.js exports the static bundle into `out/` (including `.nojekyll`) for automated GitHub Pages deployment via `.github/workflows/deploy.yml`. Run `npm start` after building to preview that exported site locally.
