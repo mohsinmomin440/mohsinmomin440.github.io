@@ -1,54 +1,34 @@
-<div align="center">
+# Mohsinali Momin — Full Stack & App Developer Portfolio
 
-  <img src="public/profile.png" width="110" height="110" style="border-radius: 50%; border: 3px solid #915EFF; box-shadow: 0 0 25px rgba(145, 94, 255, 0.4);" alt="Mohsin Avatar" />
+A light-theme editorial developer portfolio built with **Next.js 15**, **React 19**, **Tailwind CSS v4**, **Framer Motion**, and **GSAP**, deployed statically to GitHub Pages.
 
-  # 🌌 MOHSIN.EXE
-  ### 3D Creative Engineer & Full-Stack Developer
+## Live Site
 
-  <p align="center">
-    <a href="https://mohsinmomin440.github.io/"><img src="https://img.shields.io/badge/🌐_Live_Portfolio-mohsinmomin440.github.io-915EFF?style=for-the-badge&logoColor=white" alt="Live Demo" /></a>
-  </p>
+- **Portfolio**: https://mohsinmomin440.github.io/
+- **GitHub**: https://github.com/mohsinmomin440
+- **LinkedIn**: https://www.linkedin.com/in/mohsinali-momin-910a64385
 
-  <p align="center">
-    <a href="https://github.com/mohsinmomin440"><img src="https://img.shields.io/badge/GitHub-mohsinmomin440-181717?style=flat-square&logo=github" alt="GitHub" /></a>
-    <a href="https://discord.gg/codexdevs"><img src="https://img.shields.io/badge/Discord-CODEx%20Devs-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-    <img src="https://img.shields.io/badge/Three.js-WebGL-black?style=flat-square&logo=three.js" alt="Three.js" />
-    <img src="https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind" />
-  </p>
+## Key Features
 
-</div>
+- **Cloud White & Slate Blue Editorial Design**: Light surfaces (`#F8FAFC`, `#FFFFFF`), Deep Slate Navy (`#243B53`) typography, Slate Blue (`#627D98` → `#356AE6`) accents, and themed custom scrollbars.
+- **Single-Tab View Switching & Floating Dock**: Bottom floating navigation pill with smooth section transitions, adaptive mobile/tablet hover tooltips, Previous/Next steppers, and instant Resume access.
+- **12-Column Editorial Skills Bento**: Categorized stack across Frontend, Backend, Database, Mobile Development, and Development Tools with interactive category spotlight filtering.
+- **Selected Works Showcase**: Category filter tabs, hover image zoom, and an interactive Case Study & Architecture Preview modal.
+- **Downloadable Resume PDF & Live Customizer**: Downloadable 1-page A4 resume (`/resume/Mohsinali-Momin-Resume.pdf`) plus an interactive `/resume` customizer and printable CV view.
+- **Guided Contact Experience**: Quick inquiry topic chips, live IST time indicator, copyable contact channels, Formspree/webhook support, and prefilled `mailto:` fallback.
 
----
-
-### 🚀 Highlights
-- 🖥️ **3D Interactive Retro PC** — Interactive Three.js desktop canvas with dynamic orbital controls.
-- 🌍 **Floating Earth & Stars** — Real-time rotating planet canvas with procedural twinkling starfields.
-- 🎴 **Parallax Tilt Cards** — Smooth 3D glare cards for projects & skills powered by Framer Motion.
-- ⚡ **Optimized Performance** — Lazy-mounted canvases, WebP assets, and 60fps responsive layout.
-
----
-
-### 🛠️ Tech Stack
-| Category | Technologies |
-|---|---|
-| **Frontend** | React 19, Tailwind CSS, Framer Motion |
-| **3D & WebGL** | Three.js, React Three Fiber, React Three Drei |
-| **Tooling & CI** | Vite, Oxlint, GitHub Actions (Pages) |
-
----
-
-### ⚡ Quick Start
+## Local Development
 
 ```bash
-git clone https://github.com/mohsinmomin440/mohsinmomin440.github.io.git
-cd mohsinmomin440.github.io
 npm install
 npm run dev
 ```
 
----
+## Static Build & Export
 
-<div align="center">
-  <sub>Crafted with 💜 by <a href="https://github.com/mohsinmomin440">Mohsin</a> • Powered by React & Three.js</sub>
-</div>
+```bash
+npm run lint
+npm run build
+```
+
+Next.js exports the static bundle into `out/` (including `.nojekyll`) for automated GitHub Pages deployment via `.github/workflows/deploy.yml`.
