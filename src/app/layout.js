@@ -54,9 +54,10 @@ export const metadata = {
     siteName: SITE_METADATA.siteName,
     images: [
       {
-        url: "/images/me.webp",
-        width: 1131,
-        height: 1280,
+        url: "/images/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
         alt: `${SITE_METADATA.author} — Full Stack Developer & App Developer`,
       },
     ],
@@ -65,7 +66,7 @@ export const metadata = {
     card: "summary_large_image",
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
-    images: ["/images/me.webp"],
+    images: ["/images/og-preview.jpg"],
   },
   robots: {
     index: true,
@@ -86,6 +87,11 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${inter.variable} ${dmSans.variable}`}
     >
       <body className="min-h-screen bg-[#F8FAFC] text-[#243B53] antialiased selection:bg-[#D9E4F0] selection:text-[#243B53]">
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Mohsin Momin" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#243B53] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
