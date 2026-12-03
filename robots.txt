@@ -1,0 +1,7 @@
+# robots.txt for mohsinmomin440.github.io
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://mohsinmomin440.github.io/sitemap.xml

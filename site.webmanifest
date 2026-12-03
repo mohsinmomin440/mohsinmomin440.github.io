@@ -1,0 +1,42 @@
+{
+  "name": "Mohsinali Momin — Portfolio",
+  "short_name": "Mohsin Momin",
+  "description": "Portfolio of Mohsinali Momin — Full Stack Developer and App Developer building modern web applications, scalable backend systems, and thoughtful mobile experiences.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#356AE6",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["portfolio", "developer", "web", "mobile"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/og-preview.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/me.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/og-preview.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Mohsinali Momin Portfolio homepage"
+    }
+  ]
+}
