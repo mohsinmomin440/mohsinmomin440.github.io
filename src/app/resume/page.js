@@ -17,8 +17,8 @@ const DEFAULT_CUSTOM_FIELDS = {
   location: "",
   phone: "",
   educationTitle: RESUME_CONTENT.education.degree,
-  educationSubtitle: "",
-  educationYears: "",
+  educationSubtitle: RESUME_CONTENT.education.institution,
+  educationYears: RESUME_CONTENT.education.years,
   experienceNote: "",
 };
 

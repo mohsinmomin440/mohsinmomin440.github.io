@@ -3,14 +3,13 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
-import { BookOpen, Briefcase, Code, GraduationCap } from "lucide-react";
+import { BookOpen, Code, GraduationCap } from "lucide-react";
 import { JOURNEY_ITEMS } from "@/data/portfolio";
 
 const journeyIcons = {
   education: GraduationCap,
   learning: BookOpen,
   "projects-phase": Code,
-  experience: Briefcase,
 };
 
 export default function JourneySection() {
@@ -62,8 +61,7 @@ export default function JourneySection() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#64748B]">
-            Structured timeline tracking academic foundations, hands-on engineering,
-            and upcoming career milestones.
+            My studies, what I am learning, and the projects I build along the way.
           </p>
         </motion.div>
 

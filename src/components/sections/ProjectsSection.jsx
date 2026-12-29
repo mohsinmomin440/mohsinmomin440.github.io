@@ -68,11 +68,6 @@ function ProjectCard({ project, featured = false, onOpenModal }) {
           <span className="rounded-full border border-[#E5EAF0]/90 bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#243B53] backdrop-blur-xs">
             {project.category}
           </span>
-          {project.isPlaceholder && (
-            <span className="rounded-full border border-[#D9E4F0] bg-[#EAF2F8]/95 px-2.5 py-1 text-[11px] font-semibold text-[#627D98]">
-              Placeholder
-            </span>
-          )}
         </div>
       </div>
 
@@ -144,7 +139,7 @@ function ProjectCard({ project, featured = false, onOpenModal }) {
               rel="noopener noreferrer"
               className="group/btn inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#243B53] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1a2c3e]"
             >
-              <span>Live Preview</span>
+              <span>{project.liveLabel || "Live Preview"}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
             </a>
           ) : (
@@ -154,7 +149,7 @@ function ProjectCard({ project, featured = false, onOpenModal }) {
               className="group/btn inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#243B53] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1a2c3e]"
             >
               <Eye className="h-4 w-4" />
-              <span>Live Preview</span>
+              <span>View Details</span>
             </button>
           )}
         </div>

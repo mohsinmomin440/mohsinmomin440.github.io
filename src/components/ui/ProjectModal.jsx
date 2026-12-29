@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, ExternalLink, Info, X } from "lucide-react";
+import { CheckCircle2, ExternalLink, X } from "lucide-react";
 import { GitHubIcon } from "@/components/icons/TechIcons";
 
 export default function ProjectModal({ project, onClose }) {
@@ -182,18 +182,6 @@ export default function ProjectModal({ project, onClose }) {
                 </div>
               </div>
 
-              {/* Honest Link Status Notice when Live URL or Placeholder Repo isn't supplied yet */}
-              {(!project.liveUrl || !project.githubUrl) && (
-                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#D9E4F0] bg-[#EAF2F8]/65 p-4 text-xs leading-relaxed text-[#243B53]">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#356AE6]" />
-                  <p>
-                    {project.isPlaceholder
-                      ? "This entry is a realistic concept placeholder in src/data/portfolio.js. Replace its title, preview image, GitHub URL, and live URL when your next full-stack project is published."
-                      : "A live deployment URL has not been linked for this project yet. You can explore the full source code directly on GitHub or add liveUrl in src/data/portfolio.js once hosted."}
-                  </p>
-                </div>
-              )}
-
               {/* Actions */}
               <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#E5EAF0] pt-6">
                 {project.githubUrl && (
@@ -215,7 +203,7 @@ export default function ProjectModal({ project, onClose }) {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#D9E4F0] bg-[#EAF2F8] px-5 py-2.5 text-sm font-semibold text-[#243B53] transition-colors hover:border-[#627D98]"
                   >
-                    <span>Open Live Site</span>
+                    <span>{project.liveLabel || "Open Live Site"}</span>
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 )}

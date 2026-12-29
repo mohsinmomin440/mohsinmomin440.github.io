@@ -49,9 +49,10 @@ export const RESUME_CONTENT = {
   summary:
     "Full Stack Developer and App Developer building responsive web applications, structured REST APIs, and cross-platform mobile apps with React, Next.js, Node.js, React Native, and Flutter.",
   education: {
-    degree: "Computer Applications & Software Development",
+    degree: "Bachelor of Computer Applications (BCA)",
     focus: "Data Structures, Database Management Systems, Web & Mobile Engineering",
-    institution: "Academic Track — Update Institution & Year in Customize Mode",
+    institution: "CHARUSAT University",
+    years: "Final year",
   },
   coreFocus: [
     "Full Stack Web Applications (React.js, Next.js, Tailwind CSS)",
@@ -226,10 +227,76 @@ export const PROJECT_CATEGORIES = [
 
 export const PROJECTS = [
   {
+    id: "clientflow",
+    title: "ClientFlow",
+    category: "Full Stack",
+    secondaryCategories: ["Web Applications"],
+    featured: true,
+    statusLabel: "Open Source Repository",
+    summary:
+      "A multi-tenant CRM where each company manages its leads, customers, deals and follow-ups in its own workspace.",
+    description:
+      "ClientFlow covers the path from a new lead to a closed deal. Teams work from shared customer profiles and a drag-and-drop pipeline, with role-based permissions and separate data for every organization.",
+    image: "/images/projects/clientflow.webp",
+    imageAlt: "ClientFlow CRM home page",
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
+    githubUrl: "https://github.com/mohsinmomin440/ClientFlow",
+    liveUrl: "https://clientflow-crm-pi.vercel.app",
+    highlights: [
+      "Seven-stage Kanban deal pipeline with drag and drop",
+      "Role-based access control and isolated company workspaces",
+      "Lead conversion, follow-up reminders and analytics with CSV export",
+    ],
+  },
+  {
+    id: "studymate-ai",
+    title: "StudyMate AI",
+    category: "Mobile Applications",
+    featured: false,
+    statusLabel: "Open Source Repository",
+    summary:
+      "An AI study partner for Android that summarises notes, answers questions about your PDFs, makes flashcards and plans your study time.",
+    description:
+      "Built with Flutter, Supabase and Google Gemini, StudyMate AI brings notes, tasks, exams and focus sessions into one app. Answers come from the student's own notes, and database rules keep each account's data private.",
+    image: "/images/projects/studymate-ai.webp",
+    imageAlt: "StudyMate AI home, focus timer and subjects screens",
+    techStack: ["Flutter", "Dart", "Supabase", "Google Gemini"],
+    githubUrl: "https://github.com/mohsinmomin440/studymate-ai",
+    liveUrl: "https://github.com/mohsinmomin440/studymate-ai/releases/latest",
+    liveLabel: "Download App",
+    highlights: [
+      "AI summaries and key points from notes and PDFs",
+      "Flashcards with spaced repetition and AI study timetables",
+      "Pomodoro focus timer, study streaks and progress stats",
+    ],
+  },
+  {
+    id: "pocketly",
+    title: "Pocketly",
+    category: "Mobile Applications",
+    featured: false,
+    statusLabel: "Open Source Repository",
+    summary:
+      "A private, offline expense tracker and budget app with multiple accounts, recurring payments, insights and an app lock.",
+    description:
+      "Pocketly stores everything in a local SQLite database and does not request internet access. It covers daily spending, budgets, transfers between accounts and monthly analysis, with no sign-up, ads or tracking.",
+    image: "/images/projects/pocketly.webp",
+    imageAlt: "Pocketly expense tracker overview screen on a phone",
+    techStack: ["Flutter", "Dart", "SQLite", "Material 3"],
+    githubUrl: "https://github.com/mohsinmomin440/pocketly-expense-tracker",
+    liveUrl: "https://pocketly-98p.pages.dev",
+    liveLabel: "Visit Website",
+    highlights: [
+      "Budgets, recurring transactions and transfers between accounts",
+      "PIN and biometric app lock, with CSV export and JSON backup",
+      "14 languages, including right-to-left Arabic, and 43 currencies",
+    ],
+  },
+  {
     id: "finance-tracker",
     title: "Finance Tracker",
     category: "Web Applications",
-    featured: true,
+    featured: false,
     statusLabel: "Open Source Repository",
     summary:
       "A modern personal finance web application with expense tracking, monthly budgets, and visual cashflow analytics engineered for everyday clarity.",
@@ -244,27 +311,6 @@ export const PROJECTS = [
       "Category-level monthly budget progress bars and cashflow charts",
       "Responsive layout tailored for desktop and mobile browsers",
       "Modular React component state for immediate expense updates",
-    ],
-  },
-  {
-    id: "studymate-ai",
-    title: "StudyMate AI",
-    category: "Mobile Applications",
-    featured: false,
-    statusLabel: "Open Source Repository",
-    summary:
-      "AI-assisted study planner and exam preparation mobile application featuring structured schedules, task checklists, and study progress tracking.",
-    description:
-      "Built with Flutter and Firebase to give students a calm, distraction-free companion for daily coursework, exam countdowns, and guided revision checklists across mobile devices.",
-    image: "/images/projects/studymate-ai.webp",
-    imageAlt: "StudyMate AI mobile and tablet study planner UI preview",
-    techStack: ["Flutter", "Dart", "Firebase", "Mobile UI"],
-    githubUrl: "https://github.com/mohsinmomin440/studymate-ai",
-    liveUrl: "",
-    highlights: [
-      "Daily study target tracking with clear visual completion rings",
-      "Structured exam schedule timeline and smart revision tasks",
-      "Cloud persistence powered by Firebase synchronization",
     ],
   },
   {
@@ -288,29 +334,6 @@ export const PROJECTS = [
       "Automated server moderation and event audit pipelines",
     ],
   },
-  {
-    id: "clouddesk-workspace",
-    title: "CloudDesk Workspace",
-    category: "Full Stack",
-    secondaryCategories: ["Web Applications"],
-    featured: false,
-    isPlaceholder: true,
-    statusLabel: "Concept Placeholder",
-    summary:
-      "Full-stack team project portal and API monitoring concept uniting Next.js workspaces, Express REST services, and MongoDB/SQL schemas.",
-    description:
-      "Placeholder case study demonstrating full-stack web architecture: role-scoped workspace views, validated REST endpoints, sprint delivery boards, and database collection modeling. Replace with an upcoming full-stack release when ready.",
-    image: "/images/projects/clouddesk.webp",
-    imageAlt: "CloudDesk Workspace full-stack editorial preview",
-    techStack: ["Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-    githubUrl: "",
-    liveUrl: "",
-    highlights: [
-      "Full-stack workspace architecture with validated REST endpoints",
-      "Clean relational and document schema blueprints",
-      "Placeholder project ready to be linked to an upcoming repository",
-    ],
-  },
 ];
 
 export const JOURNEY_ITEMS = [
@@ -318,13 +341,12 @@ export const JOURNEY_ITEMS = [
     id: "education",
     phase: "01",
     category: "Education",
-    timeframe: "Academic Placeholder",
-    title: "Computer Applications & Foundations",
-    subtitle: "Institution & Degree Details — Ready to Customize",
+    timeframe: "Final year",
+    title: "Bachelor of Computer Applications (BCA)",
+    subtitle: "CHARUSAT University",
     description:
-      "Dedicated space for academic degree details, core computer science coursework (data structures, database management, software engineering), and graduation milestones once supplied.",
+      "Studying core computer science, including data structures, database management and software engineering, alongside hands-on web and mobile projects.",
     tags: ["Core CS", "Data Structures", "DBMS"],
-    isPlaceholder: true,
   },
   {
     id: "learning",
@@ -336,7 +358,6 @@ export const JOURNEY_ITEMS = [
     description:
       "Focused exploration across modern JavaScript, React, Next.js, Node.js, relational and document databases, alongside cross-platform mobile development with React Native and Flutter.",
     tags: ["Web Systems", "REST APIs", "Mobile UI"],
-    isPlaceholder: true,
   },
   {
     id: "projects-phase",
@@ -346,21 +367,8 @@ export const JOURNEY_ITEMS = [
     title: "Shipping Practical Digital Products",
     subtitle: "Web, Mobile & Automation Repositories",
     description:
-      "Turning ideas into functional codebases — from responsive web dashboards like Finance Tracker and cross-platform tools like StudyMate AI to modular automation with REM-AIO.",
+      "Turning ideas into functional codebases — from web apps like ClientFlow and mobile apps like StudyMate AI and Pocketly to modular automation with REM-AIO.",
     tags: ["Full Stack", "Flutter", "Open Source"],
-    isPlaceholder: false,
-  },
-  {
-    id: "experience",
-    phase: "04",
-    category: "Professional Experience",
-    timeframe: "Open Milestone",
-    title: "Internships & Software Engineering Roles",
-    subtitle: "Company, Role & Impact — Ready to Customize",
-    description:
-      "Reserved timeline entry for internships, freelance collaborations, and full-time developer roles. Actively open to opportunities to contribute to impactful engineering teams.",
-    tags: ["Available Now", "Full Stack", "App Dev"],
-    isPlaceholder: true,
   },
 ];
 
