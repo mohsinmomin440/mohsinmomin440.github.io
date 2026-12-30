@@ -11,8 +11,8 @@ export const me = {
   location: "Vaso, Kheda, Gujarat, India",
   email: "mominmohsinali3245@gmail.com",
   github: "https://github.com/mohsinmomin440",
-  linkedin: "", // Paste your LinkedIn URL here and the links appear.
-  url: "https://mohsinmomin.pages.dev", // Address of the published site, used for share previews and the sitemap.
+  linkedin: "https://www.linkedin.com/in/mohsinali-momin-910a64385",
+  url: "https://mohsinmomin440.github.io", // Address of the published site, used for share previews and the sitemap.
   cv: "/Mohsinali_Momin_CV.pdf",
   lookingFor:
     "I am looking for an internship or entry-level full stack role where I can work on real projects.",
