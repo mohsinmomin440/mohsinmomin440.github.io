@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import MobileNav from "@/components/MobileNav";
 import { education, me } from "@/data/site";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <MobileNav />
       </body>
     </html>
   );

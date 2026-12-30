@@ -1,8 +1,9 @@
 // All personal text lives here. Edit this file to update the site.
 import type { IconType } from "react-icons";
 import {
-  LuFolderGit2, LuGlobe, LuImage, LuSchool, LuShoppingCart, LuSmartphone,
-  LuSparkles, LuWallet,
+  LuBriefcase, LuCodeXml, LuFileText, LuFolderGit2, LuGlobe, LuHouse, LuImage,
+  LuLayoutGrid, LuMail, LuSchool, LuShoppingCart, LuSmartphone, LuSparkles,
+  LuUser, LuWallet,
 } from "react-icons/lu";
 
 export const me = {
@@ -17,14 +18,15 @@ export const me = {
   now: "I currently work as a web developer at Morphic IT Solutions.",
 };
 
-export const nav: { href: string; label: string }[] = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/skills", label: "Skills" },
-  { href: "/projects", label: "Projects" },
-  { href: "/experience", label: "Experience" },
-  { href: "/cv", label: "CV" },
-  { href: "/contact", label: "Contact" },
+// `tab` puts a page in the bottom bar on phones (four fit); the others go under "More".
+export const nav: { href: string; label: string; icon: IconType; tab?: boolean }[] = [
+  { href: "/", label: "Home", icon: LuHouse, tab: true },
+  { href: "/about", label: "About", icon: LuUser },
+  { href: "/skills", label: "Skills", icon: LuCodeXml, tab: true },
+  { href: "/projects", label: "Projects", icon: LuLayoutGrid, tab: true },
+  { href: "/experience", label: "Experience", icon: LuBriefcase, tab: true },
+  { href: "/cv", label: "CV", icon: LuFileText },
+  { href: "/contact", label: "Contact", icon: LuMail },
 ];
 
 type Fact = { icon: IconType; big: string; small: string };

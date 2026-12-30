@@ -12,7 +12,7 @@ if (me.linkedin) links.splice(1, 0, { icon: LuLinkedin, text: "LinkedIn profile"
 
 export default function Footer() {
   return (
-    <footer className="split mt-auto">
+    <footer className="split mt-auto max-lg:pb-24">
       <div className="wrap split-grid">
         <div className="py-12 md:pr-8 lg:py-16 lg:pr-12">
           <h2 className="title-section max-w-lg">Have a project in mind?</h2>

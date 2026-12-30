@@ -21,7 +21,7 @@ A personal portfolio: Next.js App Router, React, TypeScript and Tailwind CSS v4,
 
 `scripts/fix-export.mjs` works around Next writing prefetch files to nested folders on Windows, where the browser requests flat dotted names. Always build with `npm run build`, not `next build` alone.
 
-**Layout.** `src/app/layout.tsx` renders the sticky `Header`, the page and the `Footer`. Every page except Home starts with `PageHead` (the dark band) followed by a `wrap` container, mostly made of `Row`s. Shared pieces are in `src/components/ui.tsx`. Only `Header` and `ContactForm` are client components.
+**Layout.** `src/app/layout.tsx` renders the sticky `Header`, the page and the `Footer`. Every page except Home starts with `PageHead` (the dark band) followed by a `wrap` container, mostly made of `Row`s. Shared pieces are in `src/components/ui.tsx`. Below `lg` the links are in `MobileNav`, a bar at the bottom of the screen, instead of the header. Only `Header`, `MobileNav` and `ContactForm` are client components.
 
 **Content lives in `src/data/`**, not in the pages: `site.ts` (personal details, navigation, projects, education), `skills.ts` and `experience.ts`. Some of it is linked by position or name, which the type checker will not catch:
 
