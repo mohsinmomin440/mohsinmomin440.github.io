@@ -2,102 +2,38 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Overview
-
-A Next.js 15 portfolio website for Mohsinali Momin, deployed statically to GitHub Pages. Built with React 19, Tailwind CSS v4, Framer Motion, and GSAP.
+@AGENTS.md
 
 ## Commands
 
 ```bash
-npm install          # Install dependencies
-npm run dev          # Start development server (next dev)
-npm run build        # Build static export to out/
-npm run lint         # Run ESLint
-npm start            # Preview local build (serves out/ with serve)
+npm run dev     # http://localhost:3000
+npm run build   # static export to out/, then scripts/fix-export.mjs
+npm run lint
+npx tsc --noEmit
 ```
 
-## Architecture & Structure
+There is no test suite. `npm start` (`next start`) does not work with `output: "export"`; to check a production build, serve `out/` with any static file server.
 
-### App Router (Next.js 15)
+## Architecture
 
-- **`src/app/layout.js`** - Root layout with fonts (Manrope, Inter, DM Sans), metadata, and global CSS imports
-- **`src/app/page.js`** - Homepage entry point, renders `PortfolioShell`
-- **`src/app/resume/page.js`** - Interactive resume page with localStorage customization
-- **`src/app/loading.js`** - Loading state using `SectionSkeleton` component
-- **`src/app/error.js`** - Error boundary page
-- **`src/app/not-found.js`** - 404 page with return-to-portfolio link
-- **`src/app/globals.css`** - Tailwind CSS with inline theme configuration, custom scrollbar styles, and print media queries
+A personal portfolio: Next.js App Router, React, TypeScript and Tailwind CSS v4, exported as a plain static site (`output: "export"`). Nothing runs on a server, so route handlers that need a request, server actions and image optimization are unavailable. The contact form only builds a `mailto:` link. Deploy by uploading `out/` to any static host.
 
-### Core Components
+`scripts/fix-export.mjs` works around Next writing prefetch files to nested folders on Windows, where the browser requests flat dotted names. Always build with `npm run build`, not `next build` alone.
 
-**`src/components/PortfolioShell.jsx`** - Main orchestrator component managing:
-- Section state (`activeTab`, `selectedProject`, `resumeOpen`)
-- Hash-based navigation synchronization
-- Dynamic section rendering via `renderActiveSection()`
-- Modals (ProjectModal, ResumeModal)
+**Layout.** `src/app/layout.tsx` renders the sticky `Header`, the page and the `Footer`. Every page except Home starts with `PageHead` (the dark band) followed by a `wrap` container, mostly made of `Row`s. Shared pieces are in `src/components/ui.tsx`. Only `Header` and `ContactForm` are client components.
 
-**Section Components** (all in `src/components/sections/):
-- `HeroSection.jsx` - Landing section with parallax portrait, intro copy, and CTAs
-- `AboutSection.jsx` - Personal philosophy and development pillars
-- `SkillsSection.jsx` - 12-column "Bento" grid of technology skills
-- `ServicesSection.jsx` - Available services offerings
-- `ProjectsSection.jsx` - Category-filterable project showcase with modal preview
-- `JourneySection.jsx` - Timeline/learning journey
-- `ContactSection.jsx` - Inquiry form (Formspree/webhook compatible)
+**Content lives in `src/data/`**, not in the pages: `site.ts` (personal details, navigation, projects, education), `skills.ts` and `experience.ts`. Some of it is linked by position or name, which the type checker will not catch:
 
-**UI Components** (in `src/components/ui/`):
-- `FloatingNav.jsx` - Bottom navigation dock with tooltips, Previous/Next arrows, and Resume action
-- `ProjectModal.jsx` - Full-screen project preview dialog
-- `ResumeModal.jsx` - Inline resume preview dialog
-- `Footer.jsx` - Dark footer with navigation links and socials
-- `ScrollProgress.jsx` - Top scroll progress bar (animated gradient)
-- `MagneticButton.jsx` - Interactive button with hover physics (magnetic effect)
-- `SectionSkeleton.jsx` - Loading placeholder with shimmer animation for dynamic imports
+- `featured` in `site.ts` and `selected` in `src/app/cv/page.tsx` pick projects by array index (`websites[0]`, `apps[2]`), so reordering or inserting projects changes what they show.
+- Project anchors come from `slug(name)`. Renaming a project breaks the hardcoded `/projects#...` links in `experience.ts` and `featured`.
+- `logo` in `skills.ts` is a file name (without `.svg`) in `public/logos`.
 
-### Data Layer
+**The CV exists twice.** `/cv` is built from `src/data/`, while the downloadable PDF is made by hand: edit `cv/cv.html`, open it in a browser and print it to `public/Mohsinali_Momin_CV.pdf`. Content changes usually need both.
 
-**`src/data/portfolio.js`** - Single source of truth for all content:
-- `PERSONAL_INFO` - Name, role, greeting, headlines, identities
-- `SOCIAL_LINKS` - Email, GitHub, LinkedIn, resume URLs
-- `SKILL_CATEGORIES` - Frontend, Backend, Database, Mobile, Tools
-- `SERVICES` - Service offerings with numbers and highlights
-- `PROJECTS` - Project array with techStack, images, GitHub/live URLs
-- `JOURNEY_ITEMS` - Timeline entries
-- `CONTACT_CONTENT` - Form labels and messaging
+## Styling
 
-### Styling
-
-**Color Palette** (defined in `globals.css` and `next.config.mjs`):
-- `--bg-cloud: #F8FAFC` - Light background
-- `--surface-white: #FFFFFF` - Cards/surfaces
-- `--ink-navy: #243B53` - Primary text
-- `--accent-slate: #627D98` - Secondary accents
-- `--accent-royal: #356AE6` - Primary action color
-- `--surface-mist: #D9E4F0` - Borders, placeholders
-
-**Typography**: Manrope (headings), Inter (body), DM Sans (editorial)
-
-### Build Output
-
-Static export to `out/` directory, deployed via GitHub Actions to `gh-pages` branch. Configured with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }`.
-
-### Key Patterns
-
-1. **Section Switching**: Hash-based navigation (`#home`, `#about`, etc.) with smooth scroll
-2. **Dynamic Imports**: Sections use `next/dynamic` with `SectionSkeleton` loading states
-3. **Motion Animations**: Framer Motion `AnimatePresence` for enter/exit, `motion.div` for page transitions
-4. **Responsive Bento Grid**: Skills section uses asymmetric 12-column layout
-5. **Modal Dialogs**: Project and Resume modals trap focus, handle Escape key, restore focus on close
-6. **Accessibility**: All interactive elements have proper ARIA attributes, keyboard navigation support
-
-### Assets
-
-- **`public/images/me.webp`** - Profile portrait (main photo)
-- **`public/images/projects/*.webp`** - Project preview images (webp format)
-- **`src/assets/projects/*.jpg`** - Source images (not used in production)
-- **`public/resume/Mohsinali-Momin-Resume.pdf`** - Downloadable resume
-
-### GitHub Workflows
-
-- **`.github/workflows/ci.yml`** - Runs lint + build on PRs
-- **`.github/workflows/deploy.yml`** - Deploys to GitHub Pages on push to main
+- Tailwind runs through the `@tailwindcss/turbopack` loader set in `next.config.ts`. There is no PostCSS or Tailwind config file; theme colours and custom utilities are defined in `src/app/globals.css`.
+- The design is built on two colours side by side, `#2C3E50` (primary) and `#34495E` (secondary). `split` paints both bands and `split-grid` lays content out on them; both meet at `--offset` (set on `html`, per breakpoint), so the bands line up between header, hero and footer. Below `md` a `split` is primary only.
+- `btn-main` and `btn-line` are for white backgrounds, `btn-white` and `btn-ghost` for the dark bands. `link` adapts by itself inside `split`.
+- The project filter on `/projects` is pure CSS (`has-[...:checked]` with `data-kind`), with no JavaScript state.

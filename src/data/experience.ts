@@ -1,0 +1,70 @@
+import type { IconType } from "react-icons";
+import { LuMonitor, LuServer, LuSmartphone, LuSparkles } from "react-icons/lu";
+
+export type Experience = {
+  title: string;
+  icon: IconType;
+  tools: string;
+  points: string[];
+  seen: { label: string; href: string }[];
+};
+
+export const experience: Experience[] = [
+  {
+    title: "Frontend development",
+    icon: LuMonitor,
+    tools: "React.js, Next.js, TypeScript, Tailwind CSS",
+    points: [
+      "Built and published four responsive websites that anyone can open.",
+      "Built a drag-and-drop deal board, data tables, charts and light and dark themes for ClientFlow.",
+      "Turn Figma layouts into reusable components, with animation in Framer Motion.",
+      "Check forms with React Hook Form and Zod before any data is sent.",
+    ],
+    seen: [
+      { label: "ClientFlow", href: "/projects#clientflow" },
+      { label: "Aman Resin Art", href: "/projects#aman-resin-art" },
+    ],
+  },
+  {
+    title: "Full-stack web apps",
+    icon: LuServer,
+    tools: "PostgreSQL, Prisma, Supabase, REST APIs",
+    points: [
+      "Built login, user roles and permissions for a CRM and a university system.",
+      "Kept each company's or university's data separate inside one database.",
+      "Wrote automated tests with Vitest and Playwright.",
+    ],
+    seen: [
+      { label: "NEXORA", href: "/projects#nexora" },
+      { label: "CampusCore ERP", href: "/projects#campuscore-erp" },
+    ],
+  },
+  {
+    title: "Mobile apps",
+    icon: LuSmartphone,
+    tools: "Flutter, Dart, React Native",
+    points: [
+      "Released StudyMate AI as an Android app that can be downloaded from GitHub.",
+      "Built Pocketly, an expense tracker that works offline in 14 languages.",
+      "Added reminders, app lock, charts and data backup.",
+    ],
+    seen: [
+      { label: "StudyMate AI", href: "/projects#studymate-ai" },
+      { label: "Pocketly", href: "/projects#pocketly" },
+    ],
+  },
+  {
+    title: "AI features",
+    icon: LuSparkles,
+    tools: "Google Gemini, Supabase Edge Functions",
+    points: [
+      "Added note summaries, flashcards and study plans to StudyMate AI.",
+      "Built a chat that answers questions only from the user's own notes.",
+      "Kept API keys on the server and limited how often each user can send requests.",
+    ],
+    seen: [
+      { label: "StudyMate AI", href: "/projects#studymate-ai" },
+      { label: "NEXORA", href: "/projects#nexora" },
+    ],
+  },
+];
