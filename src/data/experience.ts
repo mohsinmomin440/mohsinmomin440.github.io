@@ -1,6 +1,20 @@
 import type { IconType } from "react-icons";
 import { LuMonitor, LuServer, LuSmartphone, LuSparkles } from "react-icons/lu";
 
+export type Work = {
+  company: string;
+  place: string;
+  about: string;
+  role?: string;
+  dates?: string;
+  points?: string[];
+};
+
+// Jobs and internships. Add `role`, `dates` and `points` and they appear on the site.
+export const work: Work[] = [
+  { company: "Morphic IT Solutions", place: "Ahmedabad, Gujarat", about: "Software company" },
+];
+
 export type Experience = {
   title: string;
   icon: IconType;

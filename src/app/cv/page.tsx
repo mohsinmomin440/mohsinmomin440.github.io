@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { DownloadCv, PageHead, Row } from "@/components/ui";
 import { apps, education, languages, me, websites } from "@/data/site";
-import { experience } from "@/data/experience";
+import { experience, work } from "@/data/experience";
 import { stack, tools } from "@/data/skills";
 
 export const metadata: Metadata = { title: "CV", description: "CV of Mohsinali Momin, BCA student at CHARUSAT and full stack developer. Read it online or download the PDF." };
@@ -42,6 +42,21 @@ export default function Cv() {
               </div>
             ))}
           </dl>
+        </Row>
+        <Row title="Work experience">
+          <div className="space-y-6">
+            {work.map(({ company, place, about, role, dates, points }) => (
+              <div key={company}>
+                <h3>{company}</h3>
+                <p>{[role, dates, about, place].filter(Boolean).join(", ")}</p>
+                {points && (
+                  <ul className="mt-1.5 list-disc space-y-1 pl-5 marker:text-secondary">
+                    {points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
         </Row>
         <Row title="Project experience">
           <div className="space-y-6">
