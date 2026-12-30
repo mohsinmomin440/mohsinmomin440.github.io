@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { LuDownload } from "react-icons/lu";
 import { me } from "@/data/site";
+import { stack, tools } from "@/data/skills";
 
 export const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -44,6 +45,38 @@ export function Logo({ file, size = 28 }: { file: string; size?: number }) {
       className="shrink-0"
       style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
     />
+  );
+}
+
+// One card per skill group. `details` adds how each skill is used, for the Skills page.
+export function SkillCards({ details }: { details?: boolean }) {
+  return (
+    <div className={`grid gap-5 sm:grid-cols-2 ${details ? "lg:grid-cols-3" : "lg:grid-cols-5"}`}>
+      {[...stack, tools].map(({ title, icon: Icon, items }) => (
+        <section
+          key={title}
+          className={`group rounded-3xl bg-white p-6 shadow-[0_1.25rem_2rem_-1.25rem_#2c3e5059] sm:last:col-span-2 ${details ? "last:self-start" : "lg:p-5 lg:last:col-span-1"}`}
+        >
+          <div className="flex items-center gap-3 border-b border-line pb-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist/50 text-xl text-primary">
+              <Icon aria-hidden />
+            </span>
+            <h3 className={`text-xl leading-tight ${details ? "" : "lg:text-lg lg:leading-tight"}`}>{title}</h3>
+          </div>
+          <ul className={`mt-5 grid gap-x-6 ${details ? "gap-y-5 sm:group-last:grid-cols-2" : "grid-cols-2 gap-y-3.5 sm:grid-cols-1 sm:group-last:grid-cols-2 lg:group-last:grid-cols-1"}`}>
+            {items.map(({ name, logo, text }) => (
+              <li key={name} className={`flex gap-3 ${details ? "items-start" : "items-center"}`}>
+                <Logo file={logo} size={28} />
+                <div className="min-w-0">
+                  <p className="font-medium text-primary">{name}</p>
+                  {details && <p className="mt-0.5 leading-snug">{text}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 

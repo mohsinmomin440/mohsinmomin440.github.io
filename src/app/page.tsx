@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
-import { DownloadCv, Logo, order, Shot, Stack } from "@/components/ui";
+import { DownloadCv, order, Shot, SkillCards, Stack } from "@/components/ui";
 import { education, facts, featured, me } from "@/data/site";
-import { stack, tools } from "@/data/skills";
 
 export default function Home() {
   const [lead, ...others] = featured;
@@ -101,22 +100,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap py-16 lg:py-24">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h2 className="title-section">Skills</h2>
-          <Link href="/skills" className="link">How I use them <LuArrowRight aria-hidden /></Link>
-        </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-          {[...stack, tools].map(({ title, items }) => (
-            <div key={title}>
-              <h3 className="border-b-2 border-primary pb-2 text-lg">{title}</h3>
-              <ul className="mt-4 space-y-3">
-                {items.map(({ name, logo }) => (
-                  <li key={name} className="flex items-center gap-3 font-medium"><Logo file={logo} size={24} /> {name}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <section className="bg-wash">
+        <div className="wrap py-16 lg:py-24">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 className="title-section">Skills</h2>
+            <Link href="/skills" className="link">How I use them <LuArrowRight aria-hidden /></Link>
+          </div>
+          <SkillCards />
         </div>
       </section>
     </>
