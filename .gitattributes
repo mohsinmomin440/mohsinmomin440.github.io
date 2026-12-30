@@ -1,0 +1,12 @@
+# Store and check out text files with LF on every system.
+* text=auto eol=lf
+
+*.webp binary
+*.jpg binary
+*.png binary
+*.pdf binary
+
+# Templates for the CV PDF and share image, not part of the site:
+# leave them out of GitHub's language bar.
+cv/*.html linguist-documentation
+scripts/og-image.html linguist-documentation
