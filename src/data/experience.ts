@@ -29,7 +29,7 @@ export const experience: Experience[] = [
     icon: LuMonitor,
     tools: "React.js, Next.js, TypeScript, Tailwind CSS",
     points: [
-      "Built and published four responsive websites that anyone can open.",
+      "Built and published five responsive websites that anyone can open.",
       "Built a drag-and-drop deal board, data tables, charts and light and dark themes for ClientFlow.",
       "Turn Figma layouts into reusable components, with animation in Framer Motion.",
       "Check forms with React Hook Form and Zod before any data is sent.",

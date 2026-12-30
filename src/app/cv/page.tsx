@@ -21,7 +21,7 @@ export default function Cv() {
       <div className="wrap py-6 lg:py-10">
         <Row title="Summary">
           <p>
-            BCA student and full stack developer who has published four websites in React.js and Next.js and built
+            BCA student and full stack developer who has published five websites in React.js and Next.js and built
             mobile apps in Flutter. Turns Figma designs into React.js and Tailwind CSS, and builds
             the login, user roles, databases and REST APIs behind them.
           </p>

@@ -2,7 +2,7 @@
 import type { IconType } from "react-icons";
 import {
   LuBriefcase, LuCodeXml, LuFileText, LuFolderGit2, LuGlobe, LuHouse, LuImage,
-  LuLayoutGrid, LuMail, LuSchool, LuShoppingCart, LuSmartphone, LuSparkles,
+  LuLayoutGrid, LuMail, LuSchool, LuSmartphone, LuSparkles,
   LuUser, LuWallet,
 } from "react-icons/lu";
 
@@ -32,7 +32,7 @@ export const nav: { href: string; label: string; icon: IconType; tab?: boolean }
 type Fact = { icon: IconType; big: string; small: string };
 
 export const facts: Fact[] = [
-  { icon: LuGlobe, big: "4", small: "Live websites" },
+  { icon: LuGlobe, big: "5", small: "Live websites" },
   { icon: LuSmartphone, big: "2", small: "Mobile apps" },
   { icon: LuFolderGit2, big: "40+", small: "GitHub repositories" },
 ];
@@ -89,6 +89,20 @@ export const websites: Website[] = [
     stack: ["Next.js", "TypeScript", "Supabase"],
     live: "https://nexora-hub-io.vercel.app",
     code: "https://github.com/mohsinmomin440/nexora-studio",
+  },
+  {
+    name: "Resume Builder",
+    text: "Fill in a form, see the real PDF as you type, and download it.",
+    image: "/projects/resume-builder.webp",
+    phone: "/projects/resume-builder-phone.webp",
+    points: [
+      { title: "Live PDF preview", text: "that is the same file you download." },
+      { title: "Job match", text: "that shows which skills a job description asks for and the resume lacks." },
+      { title: "Guest or GitHub sign-in", text: "with saved resumes and share links for accounts." },
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    live: "https://resume-builder-eta-jade.vercel.app",
+    code: "https://github.com/mohsinmomin440/resume-builder",
   },
   {
     name: "Aman Resin Art",
@@ -200,21 +214,6 @@ export const apps: App[] = [
     ],
     stack: ["React.js", "Tailwind CSS", "Supabase"],
     links: [{ href: "https://github.com/mohsinmomin440/campus-core-erp", label: "View code" }],
-  },
-  {
-    name: "ShopSphere",
-    field: "Online shopping",
-    kind: "Web application",
-    icon: LuShoppingCart,
-    text: "An online store with an admin portal for managing products, stock and orders.",
-    parts: [
-      { title: "Storefront", text: "Cart and checkout" },
-      { title: "Admin portal", text: "Products and stock" },
-      { title: "Promo codes", text: "Percentage or flat discount" },
-      { title: "Records", text: "Order status and audit logs" },
-    ],
-    stack: ["ASP.NET", "C#", "SQL Server"],
-    links: [{ href: "https://github.com/mohsinmomin440/shopsphere-aspnet-ecommerce", label: "View code" }],
   },
 ];
 
