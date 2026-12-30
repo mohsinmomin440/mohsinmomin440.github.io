@@ -20,7 +20,7 @@ export default function ContactForm() {
       get("name"),
       get("email"),
       get("company") && `Company: ${get("company")}`,
-      get("role") && `Role: ${get("role")}`,
+      get("project") && `Project: ${get("project")}`,
     ]
       .filter((line, i) => line || i === 1)
       .join("\n");
@@ -42,12 +42,12 @@ export default function ContactForm() {
         <input name="company" autoComplete="organization" placeholder="Company name" className={field} />
       </label>
       <label>
-        Role you are hiring for (optional)
-        <input name="role" placeholder="Full stack intern" className={field} />
+        Type of project (optional)
+        <input name="project" placeholder="Website or mobile app" className={field} />
       </label>
       <label className="sm:col-span-2">
         Message
-        <textarea name="message" required rows={6} placeholder="Tell me about the role or project" className={field} />
+        <textarea name="message" required rows={6} placeholder="Tell me about your project" className={field} />
       </label>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
         <button className="btn btn-main">

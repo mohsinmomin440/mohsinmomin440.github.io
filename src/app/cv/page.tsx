@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { DownloadCv, PageHead, Row } from "@/components/ui";
-import { apps, education, languages, me, websites } from "@/data/site";
+import { apps, education, languages, websites } from "@/data/site";
 import { experience, work } from "@/data/experience";
 import { stack, tools } from "@/data/skills";
 
@@ -23,7 +23,7 @@ export default function Cv() {
           <p>
             BCA student and full stack developer who has published four websites in React.js and Next.js and built
             mobile apps in Flutter. Turns Figma designs into React.js and Tailwind CSS, and builds
-            the login, user roles, databases and REST APIs behind them. {me.lookingFor}
+            the login, user roles, databases and REST APIs behind them.
           </p>
         </Row>
         <Row title="Education">

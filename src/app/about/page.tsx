@@ -31,7 +31,7 @@ export default function About() {
               I also work beyond the screen: login, user roles and databases for web apps, and AI
               features that summarise notes and answer questions.
             </p>
-            <p className="font-semibold text-primary">{me.lookingFor}</p>
+            <p className="font-semibold text-primary">{me.now}</p>
           </div>
         </Row>
         <Row title="Education">

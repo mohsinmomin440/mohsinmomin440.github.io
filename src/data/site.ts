@@ -14,8 +14,7 @@ export const me = {
   linkedin: "https://www.linkedin.com/in/mohsinali-momin-910a64385",
   url: "https://mohsinmomin440.github.io", // Address of the published site, used for share previews and the sitemap.
   cv: "/Mohsinali_Momin_CV.pdf",
-  lookingFor:
-    "I am looking for an internship or entry-level full stack role where I can work on real projects.",
+  now: "I currently work as a web developer at Morphic IT Solutions.",
 };
 
 export const nav: { href: string; label: string }[] = [

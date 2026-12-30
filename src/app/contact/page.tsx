@@ -3,12 +3,12 @@ import ContactForm from "@/components/ContactForm";
 import { PageHead } from "@/components/ui";
 import { education, me } from "@/data/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact Mohsinali Momin about an internship or an entry-level full stack role." };
+export const metadata: Metadata = { title: "Contact", description: "Contact Mohsinali Momin, full stack developer, about a website or mobile app project." };
 
 export default function Contact() {
   return (
     <>
-      <PageHead title="Contact" text={me.lookingFor} />
+      <PageHead title="Contact" text="Have a project in mind? Get in touch." />
       <div className="wrap grid gap-x-16 gap-y-12 py-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:py-16">
         <ContactForm />
         <dl className="grid content-start gap-6 border-line sm:max-lg:grid-cols-2 max-lg:border-t max-lg:pt-10">

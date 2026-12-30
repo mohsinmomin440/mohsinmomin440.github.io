@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="split mt-auto">
       <div className="wrap split-grid">
         <div className="py-12 md:pr-8 lg:py-16 lg:pr-12">
-          <h2 className="title-section max-w-lg">Have an internship or a junior role open?</h2>
+          <h2 className="title-section max-w-lg">Have a project in mind?</h2>
           <p className="mt-3">I would be glad to hear from you.</p>
           <a href={`mailto:${me.email}`} className="btn btn-white mt-6 max-w-full max-sm:w-full max-sm:px-2 max-[22rem]:text-[0.9rem]">
             <LuMail aria-hidden /> {me.email}

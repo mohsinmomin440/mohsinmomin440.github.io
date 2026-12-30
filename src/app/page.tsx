@@ -84,7 +84,7 @@ export default function Home() {
             <p className="mt-6 max-w-lg font-head text-2xl leading-snug font-bold text-white">{education.degree}</p>
             <p className="mt-2 max-w-lg text-lg">{education.school}</p>
             <p className="text-lg">{education.years}</p>
-            <p className="mt-6 max-w-lg">{me.lookingFor}</p>
+            <p className="mt-6 max-w-lg">{me.now}</p>
             <Link href="/about" className="link mt-4">More about me <LuArrowRight aria-hidden /></Link>
           </div>
           <div className="border-white/15 py-14 max-md:border-t md:pl-8 lg:py-20 lg:pl-12">
