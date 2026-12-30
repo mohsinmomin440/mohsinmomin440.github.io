@@ -38,7 +38,8 @@ export const stack: SkillGroup[] = [
       { name: "Flutter", logo: "flutter", text: "The StudyMate AI and Pocketly mobile apps." },
       { name: "Dart", logo: "dart", text: "The language behind my Flutter apps." },
       { name: "React Native", logo: "react", text: "Mobile apps with the React way of working." },
-      { name: "Java", logo: "java", text: "The Photonest desktop image editor." },
+      { name: "Java", logo: "java", text: "The language behind Photonest." },
+      { name: "JavaFX", logo: "java", text: "The Photonest desktop image editor." },
     ],
   },
   {

@@ -4,7 +4,7 @@ import { LuArrowRight } from "react-icons/lu";
 import { Logo, PageHead, Row } from "@/components/ui";
 import { stack, tools } from "@/data/skills";
 
-export const metadata: Metadata = { title: "Skills", description: "React.js, Next.js, TypeScript, PostgreSQL, Supabase, Flutter, Java and C#, with the projects where I use them." };
+export const metadata: Metadata = { title: "Skills", description: "React.js, Next.js, TypeScript, PostgreSQL, Supabase, Flutter, JavaFX and C#, with the projects where I use them." };
 
 export default function Skills() {
   return (
