@@ -12,7 +12,7 @@ export type Work = {
 
 // Jobs and internships. Add `role`, `dates` and `points` and they appear on the site.
 export const work: Work[] = [
-  { company: "Morphic IT Solutions", role: "Web Developer", place: "Ahmedabad, Gujarat", about: "Software company" },
+  { company: "Morphic IT Solutions", role: "Web Developer", dates: "June 2026 to present", place: "Ahmedabad, Gujarat", about: "Software company", points: ["Build new websites, and find and fix bugs to keep them working well."] },
 ];
 
 export type Experience = {
