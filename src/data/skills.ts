@@ -27,8 +27,6 @@ export const stack: SkillGroup[] = [
       { name: "PostgreSQL", logo: "postgresql", text: "The database behind ClientFlow." },
       { name: "Prisma", logo: "prisma", text: "Connects ClientFlow to its database." },
       { name: "REST APIs", logo: "api", text: "Carry data between the server and the screen." },
-      { name: "C#", logo: "csharp", text: "The ASP.NET code behind ShopSphere." },
-      { name: "SQL Server", logo: "sqlserver", text: "The database behind ShopSphere." },
     ],
   },
   {
