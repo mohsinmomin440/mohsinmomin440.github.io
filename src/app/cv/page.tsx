@@ -47,8 +47,8 @@ export default function Cv() {
           <div className="space-y-6">
             {work.map(({ company, place, about, role, dates, points }) => (
               <div key={company}>
-                <h3>{company}</h3>
-                <p>{[role, dates, about, place].filter(Boolean).join(", ")}</p>
+                <h3>{[role, company].filter(Boolean).join(", ")}</h3>
+                <p>{[dates, about, place].filter(Boolean).join(", ")}</p>
                 {points && (
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 marker:text-secondary">
                     {points.map((p) => <li key={p}>{p}</li>)}
