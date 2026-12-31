@@ -2,7 +2,7 @@
 import type { IconType } from "react-icons";
 import {
   LuBriefcase, LuCodeXml, LuFileText, LuFolderGit2, LuGlobe, LuHouse, LuImage,
-  LuLayoutGrid, LuMail, LuSchool, LuSmartphone, LuSparkles,
+  LuLayoutGrid, LuMail, LuMapPinned, LuSchool, LuSmartphone, LuSparkles,
   LuUser, LuWallet,
 } from "react-icons/lu";
 
@@ -33,7 +33,7 @@ type Fact = { icon: IconType; big: string; small: string };
 
 export const facts: Fact[] = [
   { icon: LuGlobe, big: "5", small: "Live websites" },
-  { icon: LuSmartphone, big: "2", small: "Mobile apps" },
+  { icon: LuSmartphone, big: "3", small: "Mobile apps" },
   { icon: LuFolderGit2, big: "40+", small: "GitHub repositories" },
 ];
 
@@ -167,6 +167,22 @@ export const apps: App[] = [
     ],
   },
   {
+    name: "TripMate",
+    field: "Group travel",
+    kind: "Android",
+    icon: LuMapPinned,
+    image: "/projects/tripmate.webp",
+    text: "A trip planner for friends, with daily plans, routes on a map and shared expenses.",
+    parts: [
+      { title: "Day plans", text: "Stops you can drag into order" },
+      { title: "Maps", text: "Driving routes, time and distance" },
+      { title: "Shared expenses", text: "Who owes whom, worked out" },
+      { title: "Offline", text: "Trips and saved maps without internet" },
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "SQLite"],
+    links: [{ href: "https://github.com/mohsinmomin440/tripmate", label: "View code" }],
+  },
+  {
     name: "Pocketly",
     field: "Personal finance",
     kind: "Android and iOS",
@@ -241,10 +257,10 @@ export const featured: Featured[] = [
   { ...websites[1], href: websites[1].live },
   {
     name: "Photonest",
-    text: apps[2].text,
-    stack: apps[2].stack,
+    text: apps[3].text,
+    stack: apps[3].stack,
     href: "/projects#photonest",
-    icon: apps[2].icon,
+    icon: apps[3].icon,
   },
 ];
 

@@ -9,7 +9,7 @@ import { stack, tools } from "@/data/skills";
 export const metadata: Metadata = { title: "CV", description: "CV of Mohsinali Momin, BCA student at CHARUSAT and full stack developer. Read it online or download the PDF." };
 
 export default function Cv() {
-  const selected = [websites[0], websites[1], apps[0], apps[2]];
+  const selected = [websites[0], websites[1], apps[0], apps[3]];
 
   return (
     <>
@@ -22,7 +22,7 @@ export default function Cv() {
         <Row title="Summary">
           <p>
             BCA student and full stack developer who has published five websites in React.js and Next.js and built
-            mobile apps in Flutter. Turns Figma designs into React.js and Tailwind CSS, and builds
+            mobile apps in Flutter and React Native. Turns Figma designs into React.js and Tailwind CSS, and builds
             the login, user roles, databases and REST APIs behind them.
           </p>
         </Row>

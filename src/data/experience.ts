@@ -60,11 +60,13 @@ export const experience: Experience[] = [
     points: [
       "Released StudyMate AI as an Android app that can be downloaded from GitHub.",
       "Built Pocketly, an expense tracker that works offline in 14 languages.",
+      "Built TripMate, a group trip planner with maps and shared expenses, in React Native.",
       "Added reminders, app lock, charts and data backup.",
     ],
     seen: [
       { label: "StudyMate AI", href: "/projects#studymate-ai" },
       { label: "Pocketly", href: "/projects#pocketly" },
+      { label: "TripMate", href: "/projects#tripmate" },
     ],
   },
   {
