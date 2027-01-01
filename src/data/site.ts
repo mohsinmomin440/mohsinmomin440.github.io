@@ -1,7 +1,7 @@
 // All personal text lives here. Edit this file to update the site.
 import type { IconType } from "react-icons";
 import {
-  LuBriefcase, LuCodeXml, LuFileText, LuFolderGit2, LuGlobe, LuHouse, LuImage,
+  LuBriefcase, LuCodeXml, LuFileText, LuFolderGit2, LuGlobe, LuHotel, LuHouse, LuImage,
   LuLayoutGrid, LuMail, LuMapPinned, LuSchool, LuSmartphone, LuSparkles,
   LuUser, LuWallet,
 } from "react-icons/lu";
@@ -32,7 +32,7 @@ export const nav: { href: string; label: string; icon: IconType; tab?: boolean }
 type Fact = { icon: IconType; big: string; small: string };
 
 export const facts: Fact[] = [
-  { icon: LuGlobe, big: "3", small: "Live websites" },
+  { icon: LuGlobe, big: "2", small: "Live websites" },
   { icon: LuSmartphone, big: "3", small: "Mobile apps" },
   { icon: LuFolderGit2, big: "40+", small: "GitHub repositories" },
 ];
@@ -62,20 +62,6 @@ export type Website = {
 };
 
 export const websites: Website[] = [
-  {
-    name: "ClientFlow",
-    text: "A CRM where each company manages its own leads, customers and deals.",
-    image: "/projects/clientflow.webp",
-    phone: "/projects/clientflow-phone.webp",
-    points: [
-      { title: "Deal pipeline", text: "with drag and drop between stages." },
-      { title: "Roles and permissions", text: "for admins, managers and employees." },
-      { title: "Separate workspaces", text: "so companies never see each other's data." },
-    ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
-    live: "https://clientflow-crm-pi.vercel.app",
-    code: "https://github.com/mohsinmomin440/ClientFlow",
-  },
   {
     name: "NEXORA",
     text: "Sixteen browser tools with an AI studio and a personal workspace.",
@@ -119,6 +105,25 @@ export type App = {
 };
 
 export const apps: App[] = [
+  {
+    name: "Hotel Manager",
+    field: "Hotel management",
+    kind: "Windows desktop",
+    icon: LuHotel,
+    image: "/projects/hotel-manager.webp",
+    text: "An offline desktop app that runs several hotels from one computer, from booking to final bill.",
+    parts: [
+      { title: "Bookings", text: "Room board, calendar and no double booking" },
+      { title: "Billing", text: "Tax, discounts, refunds and PDF invoices" },
+      { title: "Staff roles", text: "Owner, manager and receptionist" },
+      { title: "Reports and backups", text: "CSV export and daily copies" },
+    ],
+    stack: ["Java 21", "JavaFX 21", "SQLite", "AtlantaFX", "Maven", "JUnit 6"],
+    links: [
+      { href: "https://github.com/mohsinmomin440/hotel-manager/releases/latest", label: "Download for Windows" },
+      { href: "https://github.com/mohsinmomin440/hotel-manager", label: "View code" },
+    ],
+  },
   {
     name: "StudyMate AI",
     field: "Study companion",
@@ -215,6 +220,7 @@ export type Featured = {
   text: string;
   stack: string[];
   href: string;
+  action?: string; // Button text for the first project, "Visit website" if left out.
   code?: string;
   image?: string;
   phone?: string;
@@ -222,21 +228,29 @@ export type Featured = {
 };
 
 export const featured: Featured[] = [
-  { ...websites[0], href: websites[0].live },
   {
-    name: "StudyMate AI",
+    name: "Hotel Manager",
     text: apps[0].text,
-    stack: ["Flutter", "Supabase", "Google Gemini"],
-    href: "/projects#studymate-ai",
+    stack: ["Java 21", "JavaFX 21", "SQLite"],
+    href: apps[0].links[0].href,
+    action: apps[0].links[0].label,
+    code: apps[0].links[1].href,
     image: apps[0].image,
   },
-  { ...websites[1], href: websites[1].live },
+  {
+    name: "StudyMate AI",
+    text: apps[1].text,
+    stack: ["Flutter", "Supabase", "Google Gemini"],
+    href: "/projects#studymate-ai",
+    image: apps[1].image,
+  },
+  { ...websites[0], href: websites[0].live },
   {
     name: "Photonest",
-    text: apps[3].text,
+    text: apps[4].text,
     stack: ["Java 21", "JavaFX 21"],
     href: "/projects#photonest",
-    image: apps[3].image,
+    image: apps[4].image,
   },
 ];
 

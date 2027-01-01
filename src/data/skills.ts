@@ -14,9 +14,9 @@ export const stack: SkillGroup[] = [
     icon: LuMonitor,
     items: [
       { name: "React.js", logo: "react", text: "Reusable components behind most of my web projects." },
-      { name: "Next.js", logo: "nextjs", text: "Complete web apps such as ClientFlow and NEXORA." },
+      { name: "Next.js", logo: "nextjs", text: "Complete web apps such as NEXORA and Resume Builder." },
       { name: "JavaScript", logo: "javascript", text: "Interactive pages that load live data from REST APIs." },
-      { name: "TypeScript", logo: "typescript", text: "Typed code in ClientFlow, NEXORA and this website." },
+      { name: "TypeScript", logo: "typescript", text: "Typed code in NEXORA, Resume Builder and this website." },
     ],
   },
   {
@@ -24,8 +24,8 @@ export const stack: SkillGroup[] = [
     icon: LuServer,
     items: [
       { name: "Supabase", logo: "supabase", text: "Login, database and file storage for my apps." },
-      { name: "PostgreSQL", logo: "postgresql", text: "The database behind ClientFlow." },
-      { name: "Prisma", logo: "prisma", text: "Connects ClientFlow to its database." },
+      { name: "PostgreSQL", logo: "postgresql", text: "The database behind my Supabase projects." },
+      { name: "Prisma", logo: "prisma", text: "Typed database queries from a Next.js app." },
       { name: "REST APIs", logo: "api", text: "Carry data between the server and the screen." },
     ],
   },
@@ -36,8 +36,8 @@ export const stack: SkillGroup[] = [
       { name: "Flutter", logo: "flutter", text: "The StudyMate AI and Pocketly mobile apps." },
       { name: "Dart", logo: "dart", text: "The language behind my Flutter apps." },
       { name: "React Native", logo: "react", text: "The TripMate trip planner for Android." },
-      { name: "Java", logo: "java", text: "The language behind Photonest." },
-      { name: "JavaFX", logo: "java", text: "The Photonest desktop image editor." },
+      { name: "Java", logo: "java", text: "The language behind Hotel Manager and Photonest." },
+      { name: "JavaFX", logo: "java", text: "The screens of my Windows desktop apps." },
     ],
   },
   {
@@ -59,7 +59,7 @@ export const tools: SkillGroup = {
   items: [
     { name: "Git", logo: "git", text: "Version history for my projects." },
     { name: "GitHub", logo: "github", text: "Where my code is published." },
-    { name: "Vitest", logo: "vitest", text: "Unit tests for ClientFlow." },
-    { name: "Playwright", logo: "playwright", text: "Browser tests for ClientFlow." },
+    { name: "Vitest", logo: "vitest", text: "Unit tests for NEXORA and Resume Builder." },
+    { name: "Playwright", logo: "playwright", text: "Browser tests for NEXORA and Resume Builder." },
   ],
 };

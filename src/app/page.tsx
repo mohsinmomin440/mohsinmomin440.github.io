@@ -55,7 +55,7 @@ export default function Home() {
             <p className="mt-2 mb-4 text-lg">{lead.text}</p>
             <Stack items={lead.stack} />
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={lead.href} className="btn btn-main">Visit website <LuArrowRight aria-hidden /></a>
+              <a href={lead.href} className="btn btn-main">{lead.action ?? "Visit website"} <LuArrowRight aria-hidden /></a>
               {lead.code && <a href={lead.code} className="link">View code</a>}
             </div>
           </div>

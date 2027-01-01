@@ -29,13 +29,13 @@ export const experience: Experience[] = [
     icon: LuMonitor,
     tools: "React.js, Next.js, TypeScript, Tailwind CSS",
     points: [
-      "Built and published three responsive websites that anyone can open.",
-      "Built a drag-and-drop deal board, data tables, charts and light and dark themes for ClientFlow.",
+      "Built and published two responsive websites that anyone can open.",
+      "Built a form with a live PDF preview and a job match check for Resume Builder.",
       "Turn Figma layouts into reusable components, with animation in Framer Motion.",
       "Check forms with React Hook Form and Zod before any data is sent.",
     ],
     seen: [
-      { label: "ClientFlow", href: "/projects#clientflow" },
+      { label: "NEXORA", href: "/projects#nexora" },
       { label: "Resume Builder", href: "/projects#resume-builder" },
     ],
   },
@@ -44,8 +44,8 @@ export const experience: Experience[] = [
     icon: LuServer,
     tools: "PostgreSQL, Prisma, Supabase, REST APIs",
     points: [
-      "Built login, user roles and permissions for a CRM and a university system.",
-      "Kept each company's or university's data separate inside one database.",
+      "Built login, user roles and permissions for an AI tools website and a university system.",
+      "Kept each university's data separate inside one database.",
       "Wrote automated tests with Vitest and Playwright.",
     ],
     seen: [
@@ -72,13 +72,18 @@ export const experience: Experience[] = [
   {
     title: "Desktop software",
     icon: LuImage,
-    tools: "Java 21, JavaFX 21, Maven, JUnit 5",
+    tools: "Java 21, JavaFX 21, SQLite, Maven, JUnit",
     points: [
+      "Released Hotel Manager, which runs several hotels offline, with bookings, bills and staff roles.",
+      "Wrote 25 automated tests for its booking, billing, access and backup rules.",
       "Released Photonest, a layered image editor for Windows that can be downloaded from GitHub.",
-      "Wrote the blending, brush, selection and filter code without an image library.",
-      "Added undo for every edit, project files and recovery after a crash.",
+      "Wrote the blending, brush, selection and filter code of Photonest without an image library.",
+      "Added undo for every edit, project files and recovery after a crash in Photonest.",
     ],
-    seen: [{ label: "Photonest", href: "/projects#photonest" }],
+    seen: [
+      { label: "Hotel Manager", href: "/projects#hotel-manager" },
+      { label: "Photonest", href: "/projects#photonest" },
+    ],
   },
   {
     title: "AI features",
