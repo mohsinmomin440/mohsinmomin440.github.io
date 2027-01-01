@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LuArrowRight } from "react-icons/lu";
 import { PageHead, Shot, Stack } from "@/components/ui";
-import { apps, me, slug, websites } from "@/data/site";
+import { apps, featured, me, slug, websites } from "@/data/site";
 
 export const metadata: Metadata = { title: "Projects", description: "Live websites, mobile apps and software by Mohsinali Momin, with screenshots, live links and source code." };
 
@@ -27,6 +27,10 @@ const projects = [
     points: parts.map((x) => ({ title: `${x.title}:`, text: x.text })),
   })),
 ];
+
+// The main project on the home page comes first here too.
+const isLead = (p: { name: string }) => Number(p.name === featured[0].name);
+projects.sort((a, b) => isLead(b) - isLead(a));
 
 export default function Projects() {
   return (
