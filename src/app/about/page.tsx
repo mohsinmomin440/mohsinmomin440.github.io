@@ -8,6 +8,7 @@ const work = [
   { title: "Web development", text: "React.js, Next.js, TypeScript" },
   { title: "Login and data", text: "Supabase, PostgreSQL, REST APIs" },
   { title: "Mobile apps", text: "Flutter, Dart, React Native" },
+  { title: "Desktop software", text: "Java, JavaFX" },
   { title: "Design to code", text: "Figma, Tailwind CSS, Bootstrap" },
   { title: "AI features", text: "Notes, flashcards and study plans with Google Gemini" },
 ];

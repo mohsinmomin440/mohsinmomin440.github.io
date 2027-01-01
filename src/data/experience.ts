@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { LuMonitor, LuServer, LuSmartphone, LuSparkles } from "react-icons/lu";
+import { LuImage, LuMonitor, LuServer, LuSmartphone, LuSparkles } from "react-icons/lu";
 
 export type Work = {
   company: string;
@@ -68,6 +68,17 @@ export const experience: Experience[] = [
       { label: "Pocketly", href: "/projects#pocketly" },
       { label: "TripMate", href: "/projects#tripmate" },
     ],
+  },
+  {
+    title: "Desktop software",
+    icon: LuImage,
+    tools: "Java 21, JavaFX 21, Maven, JUnit 5",
+    points: [
+      "Released Photonest, a layered image editor for Windows that can be downloaded from GitHub.",
+      "Wrote the blending, brush, selection and filter code without an image library.",
+      "Added undo for every edit, project files and recovery after a crash.",
+    ],
+    seen: [{ label: "Photonest", href: "/projects#photonest" }],
   },
   {
     title: "AI features",

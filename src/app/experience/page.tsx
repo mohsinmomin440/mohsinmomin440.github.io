@@ -4,7 +4,7 @@ import { LuArrowRight } from "react-icons/lu";
 import { PageHead, Row } from "@/components/ui";
 import { experience, work } from "@/data/experience";
 
-export const metadata: Metadata = { title: "Experience", description: "Where I have worked and what I have built as a BCA student: frontend, full-stack web apps, mobile apps and AI features." };
+export const metadata: Metadata = { title: "Experience", description: "Where I have worked and what I have built as a BCA student: frontend, full-stack web apps, mobile apps, desktop software and AI features." };
 
 export default function ExperiencePage() {
   return (

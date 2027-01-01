@@ -206,6 +206,7 @@ export const apps: App[] = [
     field: "Image editing",
     kind: "Windows desktop",
     icon: LuImage,
+    image: "/projects/photonest.webp",
     text: "A layered image editor for the desktop, with its own engine for blending, brushes and filters.",
     parts: [
       { title: "Layers", text: "Masks, groups, 12 blend modes" },
@@ -213,8 +214,11 @@ export const apps: App[] = [
       { title: "Filters", text: "Levels, curves and blurs" },
       { title: "Project files", text: "Saving and crash recovery" },
     ],
-    stack: ["Java 21", "JavaFX"],
-    links: [],
+    stack: ["Java 21", "JavaFX 21", "AtlantaFX", "Jackson", "Maven", "JUnit 5"],
+    links: [
+      { href: "https://github.com/mohsinmomin440/photonest-javafx/releases/latest", label: "Download for Windows" },
+      { href: "https://github.com/mohsinmomin440/photonest-javafx", label: "View code" },
+    ],
   },
   {
     name: "CampusCore ERP",
@@ -258,9 +262,9 @@ export const featured: Featured[] = [
   {
     name: "Photonest",
     text: apps[3].text,
-    stack: apps[3].stack,
+    stack: ["Java 21", "JavaFX 21"],
     href: "/projects#photonest",
-    icon: apps[3].icon,
+    image: apps[3].image,
   },
 ];
 
