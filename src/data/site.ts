@@ -32,7 +32,7 @@ export const nav: { href: string; label: string; icon: IconType; tab?: boolean }
 type Fact = { icon: IconType; big: string; small: string };
 
 export const facts: Fact[] = [
-  { icon: LuGlobe, big: "5", small: "Live websites" },
+  { icon: LuGlobe, big: "3", small: "Live websites" },
   { icon: LuSmartphone, big: "3", small: "Mobile apps" },
   { icon: LuFolderGit2, big: "40+", small: "GitHub repositories" },
 ];
@@ -103,34 +103,6 @@ export const websites: Website[] = [
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     live: "https://resume-builder-eta-jade.vercel.app",
     code: "https://github.com/mohsinmomin440/resume-builder",
-  },
-  {
-    name: "Aman Resin Art",
-    text: "Website for handmade resin gifts.",
-    image: "/projects/resin.webp",
-    phone: "/projects/resin-phone.webp",
-    points: [
-      { title: "Shop and gallery", text: "that show the full collection." },
-      { title: "Custom piece builder", text: "for personal orders." },
-      { title: "Responsive", text: "on phones, tablets and computers." },
-    ],
-    stack: ["React.js", "Tailwind CSS"],
-    live: "https://aman-resin-art-tau.vercel.app",
-    code: "https://github.com/mohsinmomin440/resin-art-decore",
-  },
-  {
-    name: "Royal Temple Invite",
-    text: "A wedding invitation template that opens with 3D temple doors.",
-    image: "/projects/temple.webp",
-    phone: "/projects/temple-phone.webp",
-    points: [
-      { title: "Page-by-page swiping", text: "through nine illustrated pages." },
-      { title: "Animation and music", text: "with falling petals." },
-      { title: "Easy to edit", text: "because all text is in one file." },
-    ],
-    stack: ["React.js", "Framer Motion", "Tailwind CSS"],
-    live: "https://mohsinmomin440.github.io/royal-temple-wedding-invite/",
-    code: "https://github.com/mohsinmomin440/royal-temple-wedding-invite",
   },
 ];
 
