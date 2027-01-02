@@ -63,18 +63,18 @@ export type Website = {
 
 export const websites: Website[] = [
   {
-    name: "NEXORA",
-    text: "Sixteen browser tools with an AI studio and a personal workspace.",
-    image: "/projects/nexora.webp",
-    phone: "/projects/nexora-phone.webp",
+    name: "TeamFlow",
+    text: "A live task board for teams that shows whether a project will finish before its deadline.",
+    image: "/projects/teamflow.webp",
+    phone: "/projects/teamflow-phone.webp",
     points: [
-      { title: "Tools without login", text: "such as a BMI calculator and a QR code generator." },
-      { title: "AI studio", text: "with checked input and rate limits on the server." },
-      { title: "Admin panel", text: "protected by user role." },
+      { title: "Live board", text: "where teammates see a task move without reloading." },
+      { title: "Finish forecast", text: "worked out from the tasks finished in the last 14 days." },
+      { title: "AI planner", text: "that turns a goal into tasks you can edit before adding." },
     ],
-    stack: ["Next.js", "TypeScript", "Supabase"],
-    live: "https://nexora-hub-io.vercel.app",
-    code: "https://github.com/mohsinmomin440/nexora-studio",
+    stack: ["React.js", "Node.js", "PostgreSQL", "Prisma"],
+    live: "https://teamflow-ten-phi.vercel.app",
+    code: "https://github.com/mohsinmomin440/TeamFlow",
   },
   {
     name: "Resume Builder",

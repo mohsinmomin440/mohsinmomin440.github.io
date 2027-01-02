@@ -35,7 +35,7 @@ export const experience: Experience[] = [
       "Check forms with React Hook Form and Zod before any data is sent.",
     ],
     seen: [
-      { label: "NEXORA", href: "/projects#nexora" },
+      { label: "TeamFlow", href: "/projects#teamflow" },
       { label: "Resume Builder", href: "/projects#resume-builder" },
     ],
   },
@@ -44,12 +44,12 @@ export const experience: Experience[] = [
     icon: LuServer,
     tools: "PostgreSQL, Prisma, Supabase, REST APIs",
     points: [
-      "Built login, user roles and permissions for an AI tools website and a university system.",
+      "Built login, user roles and permissions for a project management app and a university system.",
       "Kept each university's data separate inside one database.",
       "Wrote automated tests with Vitest and Playwright.",
     ],
     seen: [
-      { label: "NEXORA", href: "/projects#nexora" },
+      { label: "TeamFlow", href: "/projects#teamflow" },
       { label: "CampusCore ERP", href: "/projects#campuscore-erp" },
     ],
   },
@@ -96,7 +96,7 @@ export const experience: Experience[] = [
     ],
     seen: [
       { label: "StudyMate AI", href: "/projects#studymate-ai" },
-      { label: "NEXORA", href: "/projects#nexora" },
+      { label: "TeamFlow", href: "/projects#teamflow" },
     ],
   },
 ];

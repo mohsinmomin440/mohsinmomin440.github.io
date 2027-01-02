@@ -14,9 +14,9 @@ export const stack: SkillGroup[] = [
     icon: LuMonitor,
     items: [
       { name: "React.js", logo: "react", text: "Reusable components behind most of my web projects." },
-      { name: "Next.js", logo: "nextjs", text: "Complete web apps such as NEXORA and Resume Builder." },
+      { name: "Next.js", logo: "nextjs", text: "Resume Builder and this website." },
       { name: "JavaScript", logo: "javascript", text: "Interactive pages that load live data from REST APIs." },
-      { name: "TypeScript", logo: "typescript", text: "Typed code in NEXORA, Resume Builder and this website." },
+      { name: "TypeScript", logo: "typescript", text: "Typed code in Resume Builder, TripMate and this website." },
     ],
   },
   {
@@ -24,8 +24,8 @@ export const stack: SkillGroup[] = [
     icon: LuServer,
     items: [
       { name: "Supabase", logo: "supabase", text: "Login, database and file storage for my apps." },
-      { name: "PostgreSQL", logo: "postgresql", text: "The database behind my Supabase projects." },
-      { name: "Prisma", logo: "prisma", text: "Typed database queries from a Next.js app." },
+      { name: "PostgreSQL", logo: "postgresql", text: "The database behind TeamFlow and my Supabase projects." },
+      { name: "Prisma", logo: "prisma", text: "The database queries and migrations of TeamFlow." },
       { name: "REST APIs", logo: "api", text: "Carry data between the server and the screen." },
     ],
   },
@@ -59,7 +59,7 @@ export const tools: SkillGroup = {
   items: [
     { name: "Git", logo: "git", text: "Version history for my projects." },
     { name: "GitHub", logo: "github", text: "Where my code is published." },
-    { name: "Vitest", logo: "vitest", text: "Unit tests for NEXORA and Resume Builder." },
-    { name: "Playwright", logo: "playwright", text: "Browser tests for NEXORA and Resume Builder." },
+    { name: "Vitest", logo: "vitest", text: "Unit tests for TeamFlow and Resume Builder." },
+    { name: "Playwright", logo: "playwright", text: "Browser tests for TeamFlow and Resume Builder." },
   ],
 };
